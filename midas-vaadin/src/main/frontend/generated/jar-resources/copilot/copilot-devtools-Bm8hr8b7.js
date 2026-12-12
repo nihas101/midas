@@ -5,9 +5,9 @@ import { a as S, i as C, n as w, r as T } from "./copilot-ui-state-Dc6l_5DA.js";
 import { n as E, t as D } from "./copilot-stored-machine-state-D6qB_Peh.js";
 import { n as O, r as k } from "./copilot-notification-DGCJSVaA.js";
 import { n as A, t as j } from "./early-project-state-LGwavSyI.js";
-import { a as M, i as N, s as P, t as F } from "./copilot-development-setup-user-guide-utils-Cypnc5wJ.js";
+import { a as M, i as N, s as P, t as F } from "./copilot-development-setup-user-guide-utils-Ctr4ib5Q.js";
 import { n as I, r as L } from "./copilot-experimental-features-Q6gs4SqA.js";
-import { n as R, t as z } from "./copilot-all-components-state-rT6JRTVA.js";
+import { n as R, t as z } from "./copilot-all-components-state-bkFTxkle.js";
 //#region frontend/copilot/copilot-devtools/copilot-devtools.ts
 var B, V, H, U, W;
 //#endregion
@@ -209,17 +209,17 @@ e((() => {
 		renderAllComponentsButton() {
 			return w.userInfo?.copilotExperimentalFeatureFlag && E.isExperimentalFeatureEnabled(I) ? d`
         <vaadin-button
-          ?disabled=${this.isAllComponentsOpening()}
+          ?disabled=${this.isAllComponentsOpening() || z.error}
           @click="${this.handleAllComponentsClick}"
           class="border-0 h-auto justify-start py-2"
           theme="tertiary">
           <vaadin-icon
-            class="${this.isAllComponentsOpening() ? "animate-spin" : ""}"
+            class="${this.getAllComponentsIconClass()}"
             slot="prefix"
-            .svg="${this.isAllComponentsOpening() ? u.progressActivity : u.terminal}"></vaadin-icon>
+            .svg="${this.getAllComponentsIcon()}"></vaadin-icon>
           ${this.getAllComponentsLabel()}
           <vaadin-icon slot="suffix" .svg="${u.experiment}"></vaadin-icon>
-          ${z.allComponentsViewExists ? c : d`<vaadin-tooltip slot="tooltip" text="${this.getAllComponentsTooltip()}"></vaadin-tooltip>`}
+          ${z.allComponentsViewExists && !z.error ? c : d`<vaadin-tooltip slot="tooltip" text="${this.getAllComponentsTooltip()}"></vaadin-tooltip>`}
         </vaadin-button>
       ` : c;
 		}
@@ -325,7 +325,14 @@ e((() => {
 				"navigating"
 			].includes(z.status);
 		}
+		getAllComponentsIconClass() {
+			return z.error ? "text-ruby-11" : this.isAllComponentsOpening() ? "animate-spin" : "";
+		}
+		getAllComponentsIcon() {
+			return z.error ? u.error : this.isAllComponentsOpening() ? u.progressActivity : u.terminal;
+		}
 		getAllComponentsTooltip() {
+			if (z.error) return z.errorMessage;
 			switch (z.status) {
 				case "creating": return "Creating the component gallery…";
 				case "waiting-for-route": return "Waiting for the generated gallery route…";
@@ -336,14 +343,14 @@ e((() => {
 			}
 		}
 		getAllComponentsLabel() {
-			if (z.allComponentsViewExists) return "Open all components view";
+			if (z.allComponentsViewExists) return "Open Component Gallery";
 			switch (z.status) {
-				case "creating": return "Generating all components…";
-				case "waiting-for-route": return "Waiting for gallery…";
-				case "navigating": return "Opening gallery…";
-				case "restart-required": return "Restart to open gallery";
-				case "timed-out": return "Gallery route unavailable";
-				default: return "Generate all components";
+				case "creating": return "Creating Component Gallery…";
+				case "waiting-for-route": return "Waiting for Component Gallery…";
+				case "navigating": return "Opening Component Gallery…";
+				case "restart-required": return "Restart to Open Component Gallery";
+				case "timed-out": return "Component Gallery Unavailable";
+				default: return "Create Component Gallery";
 			}
 		}
 		handleFeaturesClick() {

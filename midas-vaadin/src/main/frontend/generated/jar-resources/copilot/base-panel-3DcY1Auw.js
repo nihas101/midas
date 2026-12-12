@@ -1,9 +1,9 @@
 import { n as e } from "./chunk-DiqZc92J.js";
 import { _ as t, b as n } from "./icons-Bzfd0PEL.js";
-import { s as r, t as i } from "./dom-utils-CNYAgfv-.js";
+import { s as r, t as i } from "./dom-utils-YgRxzPHS.js";
 import { i as a, n as o, r as s, t as c } from "./section-panel-ui-state-COWn2ulI.js";
 import { a as l, i as u } from "./copilot-ui-state-Dc6l_5DA.js";
-import { l as d, r as f, s as p, t as m } from "./copilot-unsaved-operation-coordinator-C35mD7w_.js";
+import { l as d, r as f, s as p, t as m } from "./copilot-unsaved-operation-coordinator-BszTzv5k.js";
 //#region frontend/copilot/shared/section-panels/base-panel.ts
 var h, g = e((() => {
 	a(), l(), c(), r(), d(), f(), t(), h = class extends s {
